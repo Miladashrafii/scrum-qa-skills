@@ -1,57 +1,57 @@
-# اسکیل‌های QA برای تیم اسکرام
+# Scrum QA skills
 
-دو [Agent Skill](https://agentskills.io) برای طراحی کیس و اجرای تست. نوشته شده‌اند برای مهندسی کیفیت در اسکرام که با Jira و Xray کار می‌کند، کیس را قبل از بیلد می‌نویسد، و بعد از تحویل بک‌اند و فرانت‌اند همان کیس را روی محیط غیرعملیاتی اجرا و خودکار می‌کند.
+Two [Agent Skills](https://agentskills.io) for test-case design and test execution. They are for a QA engineer on a Scrum team that uses Jira and Xray: write the cases before the build exists, then run and automate those same cases on a non-production environment after backend and frontend hand the build over.
 
-**English.** Two Agent Skills that split Scrum QA into design and execution. `test-case-design` turns a PRD, acceptance criteria, and an API contract into traceable Xray cases and a spreadsheet. `test-execution` runs those cases against a handed-off build, automates the stable ones with Playwright and TypeScript on GitLab, files reproducible bugs, and retests the next build. The skills report defects. They do not change product code.
+`test-case-design` turns a PRD, acceptance criteria, and an API contract into traceable Xray cases and a spreadsheet. `test-execution` runs those cases against a handed-off build, automates the stable ones with Playwright and TypeScript on GitLab, files reproducible bugs, and retests the next build. The skills report defects. Fixing product code belongs to a separate development skill.
 
-مخزن: [github.com/Miladashrafii/scrum-qa-skills](https://github.com/Miladashrafii/scrum-qa-skills)
+Repository: [github.com/Miladashrafii/scrum-qa-skills](https://github.com/Miladashrafii/scrum-qa-skills)
 
-## این مجموعه به چه دردی می‌خورد
+## Why these two skills
 
-عامل کدنویسی بدون دستور صریح، طراحی و اجرا را در یک پاسخ قاطی می‌کند. انتظار تست را با رفتار بیلد یکی می‌کند، برای چیزی که هنوز تحویل نشده باگ می‌سازد، یا هر کلیک اکتشافی را به یک تست Playwright تبدیل می‌کند.
+A coding agent will otherwise mix design and execution in one reply. It rewrites an expected result to match the build, files a bug for work that was never delivered, or turns every exploratory click into a Playwright test.
 
-این دو اسکیل آن کار را به دو فاز با خروجی مشخص تقسیم می‌کنند.
+These two skills split that work into two phases with a defined output.
 
-| فاز | اسکیل | چه وقت | خروجی |
+| Phase | Skill | When | Output |
 | --- | --- | --- | --- |
-| طراحی | `test-case-design` | PRD، یوزر استوری، معیار پذیرش، قرارداد API، یا تخته‌ای که کیس می‌خواهد و بیلد هنوز موضوع اجرا نیست | خلاصه متنی، شیت، و تست Manual در Xray |
-| اجرا | `test-execution` | تحویل تست، ری‌تست، رگرشن، باگ‌فیکس، سرویس واقعی یا پروتوتایپ، بعد از تحویل بیلد | نتیجه اجرا، تست Playwright، جاب GitLab، باگ Jira، ری‌تست |
+| Design | `test-case-design` | A PRD, user story, acceptance criteria, API contract, or a board that needs cases before a build is ready to run | A text summary, a spreadsheet, and an Xray Manual test |
+| Execution | `test-execution` | A test handoff, retest, regression, bug fix, real service, or prototype, after the build is handed over | Run results, Playwright tests, a GitLab job, a Jira bug, and the retest |
 
-فاز طراحی اجرا، باگ، کد اتوماسیون و پایپلاین تولید نمی‌کند. فاز اجرا مجموعه کیس را کورکورانه خودکار نمی‌کند؛ اول آن را با PRD و بیلد تحویل‌شده مقابله می‌کند.
+The design phase produces no execution status, bug, automation code, or pipeline. The execution phase reviews the stored cases against the PRD and the handed-off build before it automates anything.
 
-## نصب
+## Install
 
-پیش‌نیاز، عاملی است که Agent Skill را از یک پوشه `SKILL.md` می‌خواند. Cursor، Claude Code، Codex و Gemini CLI این قالب را می‌شناسند.
+The agent must load an Agent Skill from a folder that contains `SKILL.md`. Cursor, Claude Code, Codex, and Gemini CLI read this format.
 
-فقط دو اسکیل اصلی:
+The two core skills:
 
 ```bash
 npx skills add Miladashrafii/scrum-qa-skills --skill test-case-design --skill test-execution
 ```
 
-همهٔ اسکیل‌ها، از جمله چهار اسکیل پوشه `extensions`:
+Every skill, including the four skills under `extensions`:
 
 ```bash
 npx skills add Miladashrafii/scrum-qa-skills
 ```
 
-نصب دستی در Cursor، برای همهٔ پروژه‌های همین کاربر:
+Manual install for Cursor, available in every project for this user:
 
 ```text
 %USERPROFILE%\.cursor\skills\test-case-design\
 %USERPROFILE%\.cursor\skills\test-execution\
 ```
 
-نصب داخل یک ریپو، تا هم‌تیمی‌ها همان دستور را ببینند:
+Install inside one repository so teammates share the same instructions:
 
 ```text
 .cursor/skills/test-case-design/
 .cursor/skills/test-execution/
 ```
 
-هر اسکیل یک پوشه است و داخلش `SKILL.md` قرار دارد. پوشه را کپی کنید. فایل دو اسکیل اصلی را با محتوای `extensions` ادغام نکنید.
+Each skill is a folder with its own `SKILL.md`. Copy the folder. Leave the two core skills as they are, and keep the `extensions` skills in their own folders.
 
-## یک اسپرینت، از برنامه‌ریزی تا ریویو
+## One sprint, from planning to review
 
 ```mermaid
 flowchart TD
@@ -74,131 +74,131 @@ flowchart TD
   retest --> review
 ```
 
-1. در برنامه‌ریزی، استوری‌هایی که معیار قابل تست دارند به طراحی می‌روند. معیار مبهم سؤال محصول است و کیس نمی‌شود.
-2. `test-case-design` برای هر رفتار یک کیس می‌نویسد، شناسه پایدار `TC-<feature>-001` می‌دهد، و همان شناسه را در ویرایش‌های بعدی حفظ می‌کند.
-3. بک‌اند و فرانت‌اند بیلد را به محیط غیرعملیاتی تحویل می‌دهند. تا وقتی آدرس بیلد، نسخه یا کامیت، و اکانت مجاز معلوم نباشد، کیس مربوط Blocked می‌ماند.
-4. `test-execution` عمق را اعلام می‌کند و بعد اجرا می‌کند. فیچر همیشه هست. یکپارچگی وقتی اضافه می‌شود که تغییر از مرز یک سرویس، قرارداد، دادهٔ ذخیره‌شده، رویداد، احراز هویت یا شخص ثالث عبور کند. رگرشن وقتی اضافه می‌شود که کد مشترک یا مسیر منتشرشده لمس شده باشد.
-5. کیس‌های قطعی P0 و P1، به‌علاوهٔ یک کیس رگرشن برای هر باگ، با Playwright و TypeScript خودکار می‌شوند. چک یک‌باره دستی می‌ماند.
-6. هر نقص تأییدشده یک باگ Jira است، با قدم تکرار، انتظار، واقعیت و شواهد. باگ به پیاده‌ساز همان تغییر نسبت داده می‌شود.
-7. ری‌تست فقط روی بیلد جدیدی است که به ستون Test برگشته. همان شکست به همان باگ اضافه می‌شود. شکست متفاوت باگ جدید است.
-8. برای ریویو، شواهد همان رکورد اجراست: هویت بیلد، عمق، نتیجه‌ها، کلید باگ‌های باز، و آدرس جاب GitLab اگر جابی اجرا شده باشد.
+1. At planning, stories with testable acceptance criteria go to design. A vague criterion is a question for product, and it stays out of the suite.
+2. `test-case-design` writes one case per behavior, assigns a stable id such as `TC-<feature>-001`, and keeps that id across later edits.
+3. Backend and frontend hand the build to a non-production environment. Until the build URL, the version or commit, and an authorized account are known, the affected case stays Blocked.
+4. `test-execution` states the depth, then runs it. Feature depth is always in scope. Integration is added when the change crosses a service, a contract, persisted data, an event, authentication, or a third party. Regression is added when shared code or an already released journey is touched.
+5. Deterministic P0 and P1 cases, plus one regression case for every filed bug, are automated with Playwright and TypeScript. A one-off check stays manual.
+6. Each confirmed defect becomes one Jira bug, with reproduction steps, expected result, actual result, and evidence. The bug is assigned to the person who implemented that change.
+7. A retest runs only on a new build that has returned to the Test column. The same failure is added to the same bug. A different failure becomes a new bug.
+8. Sprint-review evidence is the execution record: build identity, depth, results, open bug keys, and the GitLab job URL when a job ran.
 
-## طراحی کیس
+## Test-case design
 
-ورودی، نسخهٔ PRD در صورت وجود، آیتم Jira و والدش، و در صورت وجود استوری‌های بک‌اند و فرانت و QA، قوانین ارث‌رسیده از اپیک، قرارداد API و طراحی است. اگر PRD مرتبطی نباشد، معیار پذیرش خود تسک و قرارداد یا طراحی معتبر منبع است. میزبان، درگاه و آدرس طراحی حدس زده نمی‌شود.
+The inputs are the PRD version when one exists, the Jira item and its parent, and, when they exist, the backend, frontend, and QA stories, rules inherited from the epic, the API contract, and the design. When no relevant PRD exists, the task acceptance criteria and an applicable contract or design are the source. The skill asks for a missing host, gateway, or design URL.
 
-اولویت‌ها:
+Priorities:
 
-| اولویت | معنی |
+| Priority | Meaning |
 | --- | --- |
-| P0 | احراز هویت، پرداخت، از دست رفتن داده، امنیت، یا هر شکستی که فیچر را غیرقابل انتشار می‌کند |
-| P1 | یک معیار پذیرش اصلی |
-| P2 | مسیر جایگزین یا منفی معنادار |
-| P3 | مورد نادر یا ظاهری |
+| P0 | Authentication, payment, data loss, security, or any other failure that makes the feature unfit to ship |
+| P1 | A core acceptance criterion |
+| P2 | A meaningful alternate or negative path |
+| P3 | Rare or cosmetic |
 
-هر ردیف شیت یک قدم است و ستون‌های هویتی روی همهٔ قدم‌های همان تست تکرار می‌شوند: Test ID، عنوان، نیازمندی، اولویت، نوع، لایه، سمت، پیش‌شرط، قدم، داده، نتیجهٔ قابل مشاهده، یادداشت.
+Each spreadsheet row is one step. The identity columns repeat on every step of the same test: Test ID, title, requirement, priority, type, layer, side, preconditions, step, data, observable expected result, and notes.
 
-لایه یکی از `ui`، `api` و `integration` است. سمت فقط وقتی PRD یا تسک مالک را مشخص کرده `backend`، `frontend` یا `both` است. در غیر این صورت `unspecified`.
+Layer is `ui`, `api`, or `integration`. Side is `backend`, `frontend`, or `both` only when the PRD or the task names the owner. Otherwise it is `unspecified`.
 
-کیس بصری فقط وقتی نوشته می‌شود که طراحی آدرس و وضعیت داشته باشد. اگر طراحی نباشد، خلاصه می‌گوید `no design — visual cases not written`.
+A visual case is written when the design has an address and a state to open. When a screen has no design, the summary says `no design — visual cases not written`.
 
-کیس موجود از روی لینک نیازمندی، Test Plan یا شناسهٔ پایدار پیدا می‌شود و در جا به‌روز می‌شود. شناسه، کلید Jira و تاریخچهٔ اجرا حفظ می‌شود. کیس جدید فقط برای سوراخ پوشش است و شناسهٔ بعدی آزاد را می‌گیرد. شماره‌گذاری قبلی عوض نمی‌شود.
+An existing case is found through a requirement link, a Test Plan, or a stable id, and it is updated in place. The id, the Jira key, and the execution history stay. A new case is added only for a coverage gap, and it receives the next free id. Existing ids are never renumbered.
 
-متن کیس به زبان PRD نوشته می‌شود. گفتگو با کاربر فارسی است. کد، مسیر، دستور و شناسه لاتین و هر کدام روی خط خودشان می‌مانند تا متن دوجهته خوانا بماند.
+Case text is written in the language of the PRD. The skills address the user in Persian. Code, paths, commands, and ids stay in Latin, each on its own line, so bidirectional text stays readable.
 
-## اجرا
+## Execution
 
-اجرا این چهار چیز را با هم می‌خواهد:
+A run starts when all four of these are present:
 
-- خود تغییر: استوری، مرج‌ریکوئست، یا یادداشت کاری که بک‌اند و فرانت تمام کرده‌اند
-- کیس‌های بازبینی‌شده و معیار پذیرشی که از آن آمده‌اند
-- محیط غیرعملیاتی، هویت بیلد، و سرویسی که آن بیلد واقعاً صدا می‌زند
-- اکانت تست مجاز، یا نشست احراز هویت‌شدهٔ موجود
+- The change under test: a story, a merge request, or a note of what backend and frontend finished
+- The reviewed cases, and the acceptance criteria they come from
+- A non-production environment, the build identity, and the service that build actually calls
+- An authorized test account, or an existing authenticated session
 
-کارتی که هنوز دیپلوی نشده مسدودکننده است. اختلاف با PRD، قرارداد، معیار پذیرش یا طراحی توافق‌شده نقص است. چیزی که منبع انتظارش را مشخص نکرده سؤال است.
+An item that is not deployed yet is a blocker. A mismatch with the PRD, the contract, an acceptance criterion, or an agreed design is a defect. Behavior whose expected result no source states is a question.
 
-نتیجه روی همان بیلد یکی از این‌هاست:
+The result against that build is one of these:
 
-| وضعیت | معنی |
+| Status | Meaning |
 | --- | --- |
-| Pass | رفتار تحویل‌شده با نتیجهٔ مورد انتظار منبع یکی است |
-| Fail | بیلد با انتظار PRD یا قرارداد فرق دارد |
-| Blocked | کیس قابل اجرا نیست؛ دلیل دقیق همان‌جا نوشته می‌شود |
-| stub | سرویس واقعی این کیس را تولید نمی‌کند و دلیلش نوشته شده. این وضعیت قبول نیست |
+| Pass | The delivered behavior matches the expected result from the source |
+| Fail | The build disagrees with the PRD or the contract |
+| Blocked | The case cannot be run, and the exact reason is written on the row |
+| stub | The real service cannot produce this case, and the reason is written. A stub is not a pass |
 
-برای صفحه‌ای که طراحی دارد، مقایسه با اندازه است: اندازه و وزن فونت، رنگ، خانواده، فاصله‌ها، شعاع، ارتفاع ردیف و هدر، اندازه آیکون، ترتیب، متن، hover، focus و منو. اختلاف اندازه‌گیری‌شده باگ است و هر دو مقدار در تیکت می‌آید. چیزی که محصول نشان می‌دهد و طراحی ندارد، با عنوان `extra, kept` فهرست می‌شود.
+When a screen has a design, the comparison is measured: font size, weight, color, family, padding, margin, gap, border, radius, row height, header height, and icon size, plus order, copy, hover, focus, and menus. A measured difference is a bug, and the ticket carries both values. Something the product shows and the design does not is listed as `extra, kept`.
 
-کیس از دست رفتن نشست آخر اجرا می‌شود تا نشست مشترک بقیهٔ کیس‌ها را خراب نکند.
+The session-loss case runs last, so it does not destroy the shared session used by the other cases.
 
-## اتوماسیون
+## Automation
 
-پیش‌فرض، Playwright و TypeScript برای UI و API است. درخواست API با فیکسچر `request` خود Playwright زده می‌شود. اگر ریپو از قبل رانر و چیدمان دارد، همان دنبال می‌شود.
+The default stack is Playwright and TypeScript for UI and API. API calls use Playwright's `request` fixture. When the repository already has a runner and a layout, the skill follows those.
 
-- لوکیتور به ترتیب `getByRole`، `getByLabel`، `getByTestId`
-- انتظار ثابت ممنوع است. خود assertion صبر می‌کند
-- هر تست دادهٔ خودش را می‌سازد و به ترتیب تست دیگر وابسته نیست
-- احراز هویت در فیکسچر است. Page Object فقط وقتی ساخته می‌شود که بیش از یک تست از همان صفحه استفاده کند
-- `baseURL` و رمزها از محیط می‌آیند. روی CI یک بار retry هست. هنگام شکست trace، اسکرین‌شات، JUnit و گزارش HTML جمع می‌شود
-- جاب به `.gitlab-ci.yml` موجود اضافه می‌شود. ایمیج داکر، تگ رسمی Playwright هم‌نسخه با lockfile است
-- آدرسی که جابش دیده نشده، تمام‌شده حساب نمی‌شود
+- Locators, in order: `getByRole`, `getByLabel`, `getByTestId`
+- The assertion waits. There is no fixed sleep
+- A test creates the data it needs and does not depend on another test's order
+- Authentication lives in a fixture. A page object is added only when more than one test uses the same screen
+- `baseURL` and secrets come from the environment. CI retries once. A failure collects a trace, a screenshot, JUnit, and the HTML report
+- The job is merged into the existing `.gitlab-ci.yml`. The Docker image is the official Playwright tag that matches the version in the lockfile
+- A pipeline counts as done only after its job has been seen running
 
-## باگ و ری‌تست
+## Bugs and retests
 
-هر نقص یک باگ است و به تست شکست‌خورده و نیازمندی لینک می‌شود. عنوان با `[Backend]`، `[Frontend]` یا `[Both]` شروع می‌شود. متن باگ به زبان PRD است. شواهد رمز و توکن ندارد.
+Each defect is one bug, linked to the failed test and the requirement. The summary starts with `[Backend]`, `[Frontend]`, or `[Both]`. The bug is written in the language of the PRD. Evidence contains no passwords or tokens.
 
-اولویت باگ: Blocker یا Critical وقتی معیار اصلی، داده یا امنیت می‌شکند و راه جایگزین نیست. Major وقتی مسیر اصلی غلط است و راه جایگزین هست. Minor یا Trivial برای بقیه.
+Bug priority: Blocker or Critical when a core criterion, data, or security fails and there is no workaround. Major when the core path is wrong and a workaround exists. Minor or Trivial otherwise.
 
-زیرتسک پیاده‌سازی وقتی به Done می‌رود که کیس‌های در محدوده و ری‌تست‌ها قبول شده باشند، باگ بازی برای همان محدوده نمانده باشد، و تأیید QA ثبت شده باشد. کامنت توسعه‌دهنده، مرج شدن، یا گذشت زمان این دروازه را عوض نمی‌کند.
+An implementation subtask moves to Done when its in-scope cases and retests have passed, no matching defect is still open, and QA approval is recorded. A developer comment, a merge, or elapsed time does not close that gate.
 
-## کاری که این دو اسکیل انجام نمی‌دهند
+## Boundaries
 
-- کد محصول را اصلاح نمی‌کنند. اصلاح برای اسکیل توسعه است. این اسکیل‌ها باگ را گزارش می‌کنند و بیلد بعدی را ری‌تست می‌کنند.
-- تولید را تست نمی‌کنند، مگر کاربر همان محیط را صریحاً نام ببرد.
-- میزبان، درگاه، عرض صفحه یا آدرس طراحی را اختراع نمی‌کنند.
-- انتظار یک کیس را عوض نمی‌کنند تا تخلف از PRD سبز شود.
-- لوکیتور، assertion یا داده را ضعیف نمی‌کنند تا پایپلاین پاس شود.
-- تست کارایی یا امنیت جداگانه باز نمی‌کنند، مگر PRD همان را خواسته باشد.
-- دو کیسی را که همیشه با هم پاس یا رد می‌شوند جدا نمی‌نویسند. مجموعهٔ کوتاه‌تری که هر کیسش بتواند به یک دلیل واقعی بشکند هدف است.
+- The skills report the bug and retest the next build. Product fixes belong to the development skill.
+- They stay off production unless the user explicitly names that environment.
+- They ask for a missing host, gateway, breakpoint, or design URL.
+- They keep an expected result that the build violates. A PRD violation stays a failure.
+- They keep the locator, the assertion, and the test data strong enough that a real failure still fails the pipeline.
+- A separate performance or security exercise starts only when the PRD asks for it.
+- Two cases that would always pass or fail together stay one case. The goal is a shorter set in which each case can fail for a real reason.
 
-## محیط و ابزار
+## Environment and tools
 
-| قطعه | نقش در این اسکیل‌ها |
+| Piece | Role in these skills |
 | --- | --- |
-| Jira و Xray | کیس Manual، Test Execution، لینک به نیازمندی و زیرتسک QA |
-| تختهٔ اسکرام | صف کار، ستون Test. اگر نگاشت ستون معلوم نباشد، وضعیت لفظی Test موقت اعلام می‌شود |
-| Confluence یا معادل آن | قرارداد API و طراحی، از روی لینک خود آیتم |
-| GitLab | مخزن تست، برنچ تعیین‌شده توسط کاربر، و جاب Playwright |
-| Playwright و TypeScript | اتوماسیون UI و API |
-| Mattermost | اطلاع خصوصی به پیاده‌ساز، فقط وقتی برای همان اجرا مجاز باشد |
+| Jira and Xray | Manual cases, a Test Execution, links to the requirement and the QA subtask |
+| Scrum board | The queue of work, and the Test column. When the column mapping is unknown, a literal Test status is called provisional |
+| Confluence, or the team's equivalent | The API contract and the design, from the link on the item |
+| GitLab | The test repository, the branch the user names, and the Playwright job |
+| Playwright and TypeScript | UI and API automation |
+| Mattermost | A private notice to the implementer, only when that notice is authorized for this run |
 
-اگر Jira وصل نباشد، شیت و خلاصهٔ متنی تحویل داده می‌شود و برای کلید پروژه و دسترسی سؤال می‌شود. کلید issue ساخته نمی‌شود. اگر نوشتن نتیجه در سطح Test Run ممکن نباشد، همین محدودیت صادقانه نوشته می‌شود.
+When Jira is not connected, the skill delivers the spreadsheet and the text summary, then asks for the project key and access. It does not invent an issue key. When a Test Run cannot be updated, that limitation is written down.
 
-رمز، توکن و دادهٔ مشتری واقعی وارد Xray، کد، لاگ، اسکرین‌شات و آرتیفکت نمی‌شود.
+Passwords, tokens, and real customer data stay out of Xray, source, logs, screenshots, and artifacts.
 
-## سازگار کردن با تیم خودتان
+## Adapt this to your team
 
-دو فایل اصلی را برای تیم دیگری که ابزارش فرق دارد کپی کنید و فقط محل‌هایی را عوض کنید که ابزار را نام برده‌اند.
+Copy the two core files for a team whose tools differ, and change only the lines that name a tool.
 
-- جملهٔ «Talk to the user in Persian» زبان گفتگو با کاربر را تعیین می‌کند. زبان متن کیس همچنان زبان PRD می‌ماند.
-- اطلاع‌رسانی روی Mattermost است. اگر پیام‌رسان تیم چیز دیگری است، همان بخش را عوض کنید و بقیهٔ قالب باگ را نگه دارید.
-- CI روی GitLab است. شکل جاب در `test-execution` نوشته شده. برای میزبان دیگر، stage و artifact را به قالب همان میزبان برگردانید و قانون «یک retry، trace، اسکرین‌شات، JUnit» را نگه دارید.
-- نگاشت P0 تا P3 به اولویت‌های Jira هر پروژه فرق دارد. تا وقتی نگاشت معلوم نیست، برچسب `P0` تا `P3` سر جایش می‌ماند.
-- اگر استاندارد PRD یا فیلد Jira تیم در فضای کار باشد، همان سند بر قالب پیش‌فرض این اسکیل‌ها مقدم است.
+- The sentence "Talk to the user in Persian" sets the conversation language. Case text still follows the language of the PRD.
+- Notices go to Mattermost. Point that section at your own chat and keep the rest of the bug template.
+- CI is GitLab. The job shape is in `test-execution`. For another host, map the stage and the artifacts to that host, and keep one retry, a trace, a screenshot, and JUnit.
+- The map from P0–P3 onto Jira priorities differs by project. Until that map is known, the `P0`–`P3` labels stay.
+- A team PRD standard or Jira field standard in the workspace overrides the templates in these skills.
 
-## پوشه extensions
+## The extensions folder
 
-چهار اسکیل این پوشه شکاف‌های دور همین فرآیند را می‌بندند. در مسیر جدا هستند تا `test-case-design/SKILL.md` و `test-execution/SKILL.md` دست‌نخورده بمانند. اگر متن‌شان با دو اسکیل اصلی اختلاف داشت، دو اسکیل اصلی مقدم است.
+The four skills in this folder cover the work around the same process. They live in a separate path so `test-case-design/SKILL.md` and `test-execution/SKILL.md` stay unchanged. When an extension disagrees with a core skill, the core skill wins.
 
-| اسکیل | چه وقت وارد می‌شود | چه چیزی را به دو اسکیل اصلی واگذار می‌کند |
+| Skill | When it applies | What it hands back to the core skills |
 | --- | --- | --- |
-| `sprint-qa-planning` | برنامه‌ریزی، ریفاینمنت، سه نفره، Definition of Done، شواهد ریویو | نوشتن کیس را به طراحی، اجرا را به اجرا |
-| `shift-left-qa` | وقتی استوری هنوز در ستون Test نیست و نویسنده نگاه زودهنگام می‌خواهد | کیس زودهنگام را با همان شناسه‌ها به طراحی می‌دهد. نتیجه را `early look` می‌نامد و قبول رسمی حساب نمی‌کند |
-| `exploratory-session` | جلسهٔ زمان‌دار تست اکتشافی روی بیلد تحویل‌شده | رفتار تأییدشده را برای شناسهٔ بعدی به طراحی می‌دهد. نقص تکرارشده را برای ثبت باگ به اجرا می‌دهد |
-| `playwright-suite-practices` | نوشتن یا دیباگ سوئیت Playwright | انتخاب کیس‌های خودکار و شکل جاب GitLab مال `test-execution` می‌ماند. جزئیات فیکسچر، `storageState`، stub، trace، flake و sharding در `reference.md` همین اسکیل است |
+| `sprint-qa-planning` | Planning, refinement, three amigos, Definition of Done, and review evidence | Case writing goes to design. Running a build goes to execution |
+| `shift-left-qa` | The story is not in the Test column yet, and the author wants an early look | Early cases keep their ids through design. Results are labeled `early look` and are not an official pass |
+| `exploratory-session` | A timeboxed exploratory session on a handed-off build | Confirmed intended behavior goes to design for the next free id. A reproduced violation goes to execution to be filed |
+| `playwright-suite-practices` | Writing or debugging the Playwright suite | Choosing which cases are automated, and the GitLab job shape, stay with `test-execution`. Fixtures, `storageState`, stubs, traces, flakes, and sharding are in this skill's `reference.md` |
 
-نصب دو اسکیل اصلی به‌تنهایی برای طراحی، اجرای دستی، باگ، ری‌تست و اتوماسیون روزمره کافی است. extensions را وقتی اضافه کنید که برنامهٔ اسپرینت، تست اکتشافی، بازبینی قبل از ستون Test، یا نگهداری سوئیت را هم به عامل بسپارید.
+The two core skills are enough for day-to-day design, manual execution, bugs, retests, and automation. Add `extensions` when the agent should also plan the sprint, explore, review work before the Test column, or maintain the suite.
 
-## ساختار مخزن
+## Repository layout
 
 ```text
 test-case-design/SKILL.md
@@ -212,8 +212,8 @@ linkedin-post.md
 LICENSE
 ```
 
-`linkedin-post.md` متن معرفی فارسی برای لینکدین است و بخشی از دستور عامل نیست.
+`linkedin-post.md` is a Persian announcement draft for LinkedIn. It is not an instruction for the agent.
 
-## مجوز
+## License
 
-[MIT](LICENSE). استفاده، تغییر و انتشار آزاد است. ذکر همین مجوز در کپی‌ها کافی است.
+[MIT](LICENSE). Use, modification, and distribution are free. Keep this license notice in copies.
